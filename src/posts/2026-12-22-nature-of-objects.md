@@ -39,7 +39,7 @@ Or, a distinct a set of ways
 And what is me _being_ 
 but _action_
 “The thing” is I, thinker's, action.
-“The bottle o water” is I, thinker's, action.
+“The bottle o water” is I's, thinker's, action.
 Think of some moving water now
 the flow of water coming from the tap
 The "thing" now is the flowing tap water
