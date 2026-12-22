@@ -144,3 +144,9 @@ mark{background:#ecdcae;color:inherit;padding:0 2px}
   .lost a{color:#c9b28a}
   body:has(.page) .bar{--rail-fg:#eae8e3;--rail-muted:#a9a7a1;--rail-bg:#1b1d1f}
 }
+
+/* Line-style posts: one line per thought, centred */
+.ln{display:block;line-height:1.4;margin-bottom:.6em;text-wrap:balance}
+.ln+br{display:none}
+.row:has(.ln) .card,.row:has(.ln) .post{text-align:center}
+.row:has(.ln) .pfoot .when{justify-content:center}
