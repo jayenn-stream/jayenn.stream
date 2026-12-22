@@ -4,7 +4,7 @@ You write the stream of thought. The AI suggests the title and tags. You confirm
 
 ## 1. Ask the AI for a header
 
-Open **jayenn.stream/post-prompt/** (bookmark it on your phone and Mac) and tap **Copy prompt**. Paste it into your chatbot, then paste your writing underneath. Also paste the current subjects, from the Subjects tab, so it reuses them.
+Open **jayenn.stream/post-prompt/** (bookmark it on your phone and Mac) and tap **Copy prompt**. Paste it into your chatbot, then paste your writing underneath. Your current subjects and secondary tags are already in the prompt, so it reuses them.
 
 The prompt's text lives in `src/post-prompt.njk`, if you ever want to change it.
 
