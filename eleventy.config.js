@@ -21,6 +21,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addPreprocessor("gaps", "md", (data, content) =>
     content.replace(/(?<=\S) {5,}(?=\S)/g, '<span class="gap"> </span>'));
 
+  // Line style: if a post has lines typed one under another, each line shows on its own line, centred.
+  eleventyConfig.addPreprocessor("lines", "md", (data, content) => {
+    const lines = content.split(/\r?\n/);
+    const plain = (l = "") => l.trim() !== "" && !/^\s*([-*+>#|<]\s|<|\d+\.\s|```)/.test(l);
+    if (!lines.some((l, i) => plain(l) && plain(lines[i + 1]))) return content;
+    return lines.map((l) => (plain(l) ? `<span class="ln">${l.trim()}</span><br>` : l)).join("\n");
+  });
+
   // A draft is not built at all on GitHub (no page, no sitemap entry). With "npm run serve" on your own computer
   // its own page still exists, so you can look at it; it stays out of the feed either way.
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
