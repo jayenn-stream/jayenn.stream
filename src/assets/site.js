@@ -24,6 +24,20 @@
     }
     const rows = [...feed.querySelectorAll(".row")];
 
+    // A ↓ on a post that runs past the screen, until you start scrolling down.
+    for (const row of rows) {
+      const post = row.querySelector(".post"), body = post?.querySelector(".body");
+      if (!body) continue;
+      const more = document.createElement("span");
+      more.className = "more"; more.textContent = "↓"; more.setAttribute("aria-hidden", "true");
+      post.append(more);
+      const update = () => more.classList.toggle("off", post.scrollTop > 24 ||
+        body.getBoundingClientRect().bottom - post.getBoundingClientRect().top + post.scrollTop < post.clientHeight - 56);
+      post.addEventListener("scroll", update, { passive: true });
+      new ResizeObserver(update).observe(post);
+      document.fonts.ready.then(update);
+    }
+
     // Swipe into a post: lock the feed so scrolling stays inside the post.
     for (const row of rows) {
       row.addEventListener("scroll", () => {
