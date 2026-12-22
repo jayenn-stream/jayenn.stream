@@ -150,3 +150,9 @@ mark{background:#ecdcae;color:inherit;padding:0 2px}
 .ln+br{display:none}
 .row:has(.ln) .card,.row:has(.ln) .post{text-align:center}
 .row:has(.ln) .pfoot .when{justify-content:center}
+
+/* The ↓ on a post: the same gentle "this way" as the → on the feed */
+.more{position:sticky;bottom:-68px;display:block;height:44px;margin-bottom:-44px;text-align:center;font:15px/44px var(--frame);color:var(--muted);pointer-events:none;background:linear-gradient(transparent,var(--bg) 60%);transition:opacity .3s;animation:bob 3.2s ease-in-out infinite}
+.more.off{opacity:0}
+@keyframes bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.more{animation:none}}
