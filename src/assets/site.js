@@ -63,6 +63,24 @@
     }
     const rows = [...feed.querySelectorAll(".row")];
 
+    // A post that fits whole on its first screen gets its tags and date there too, with nothing to swipe to.
+    // Checked on the reader's own screen; if they don't fit, they stay on the second screen.
+    const short = rows.map((row) => ({ card: row.querySelector(".card:not(.quoted)"), post: row.querySelector(".post.cont") }))
+      .filter((r) => r.card && r.post && !r.post.querySelector(".body") && r.post.querySelector(".pfoot"))
+      .map((r) => ({ ...r, foot: r.post.querySelector(".pfoot"), hint: r.card.querySelector(".hint") }));
+    const fit = () => {
+      for (const { card, post, foot, hint } of short) {
+        card.append(foot);
+        const style = getComputedStyle(card), parts = [...card.children].filter((el) => el !== hint);
+        const need = parts.reduce((sum, el) => sum + el.offsetHeight + parseFloat(getComputedStyle(el).marginTop), (parts.length - 1) * parseFloat(style.rowGap));
+        const fits = need <= card.clientHeight - parseFloat(style.paddingBottom) - 48;
+        if (!fits) post.insertBefore(foot, post.querySelector(".end"));
+        post.hidden = fits; hint.hidden = fits;
+      }
+    };
+    document.fonts.ready.then(fit);
+    addEventListener("resize", fit);
+
     // A ↓ on a post that runs past the screen, until you start scrolling down.
     for (const row of rows) {
       const post = row.querySelector(".post"), body = post?.querySelector(".body");
