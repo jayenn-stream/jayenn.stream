@@ -48,4 +48,4 @@ In any case things are always as they seem.
 If something is an appearance then it _is_ how it appears.
 Mental states appear non-physical.
 Mental states are non-physical.
-This stream of thought happened after watching Huemer & Papineau talking: [link text](https://youtu.be/WRn5KzUxjnY?is=0QjcehVtSXnQN9d7)
+This stream of thought happened after watching Huemer & Papineau talking: [@BreakingConsensus on Youtube](https://youtu.be/WRn5KzUxjnY?is=0QjcehVtSXnQN9d7)
