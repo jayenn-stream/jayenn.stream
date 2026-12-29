@@ -2,13 +2,109 @@
 
 Streams of thought, published as a quiet, one-post-per-screen site. Plain Markdown in, plain HTML out, built with [Eleventy](https://www.11ty.dev/).
 
-## The short version
+**To post:** write it, get a header from the AI, make the file, upload it. The steps are below.
 
-**To publish a post:** follow `POSTING.md`. In short: add a Markdown file to `src/posts/`, save it to GitHub, done. The site rebuilds itself and the post appears at the top of the feed, in Subjects, in search, in the RSS feed, with its own link-preview image.
+## Writing a stream of thought
 
-**To edit a post:** change the file and give it today's `date`. It moves back to the top.
+Type it as it comes. There are two styles, and the site picks one from how you typed. You don't set anything in the header.
 
-**To remove a post:** delete the file, or add `draft: true` to keep it but hide it.
+**Line style** (one clause per line)
+
+- Press return for each new clause, wherever you feel the break.
+- The site shows each line on its own, centred. A long line wraps, with its two parts kept closer together than separate lines.
+- A blank line starts a new group.
+- The first screen shows the opening lines (up to 8), ending on a sentence where it can. Swiping across shows the rest.
+
+**Paragraph style** (running text)
+
+- Write in paragraphs, with a blank line between them and no returns inside one.
+- The text reads left-aligned. The first screen shows the opening, cut at the end of a sentence.
+
+**In either style**
+
+- Five spaces between words make a gap. Five dots stay as written.
+- A single return anywhere in a post turns the whole post into line style.
+- Starting a line with `- `, `> `, `# ` or `1. ` makes a list, quotation or heading, not an ordinary line.
+- A ↓ on the right shows readers that a long post carries on down.
+
+## Posting, step by step
+
+### 1. Ask the AI for a header
+
+Open **jayenn.stream/post-prompt/** (bookmark it on your phone and Mac) and tap **Copy prompt**. Paste it into your chatbot, then paste your writing underneath. Your current subjects and secondary tags are already in the prompt, so it reuses them.
+
+The prompt's text lives in `src/post-prompt.njk`, if you ever want to change it.
+
+### 2. Confirm or edit
+
+Tell the AI which title you want and any tag changes. Ask for the header again if you changed a lot.
+
+### 3. Make the file
+
+1. In `docs/`, open `post-template.md`, copy it, and name the copy with the file name the AI gave you.
+2. Replace the header with the agreed one.
+3. Paste your own writing under the second `---`, keeping your line breaks (see "Writing a stream of thought" above).
+
+### 4. Publish
+
+On GitHub open `src` → `posts` → **Add file** → **Upload files** (or **Create new file** and paste), then **Commit changes**. The **Actions** tab shows a green tick in about a minute. A red cross means a mistake in the file: open the run and read the error, or send it to the chatbot. A `[jayenn]` warning about invisible characters in the log means: retype that line.
+
+### 5. Check
+
+Open jayenn.stream and force-refresh. The post should be first in the feed. Swipe or tap to open it: the tags and date are at the end.
+
+## Changing a post later
+
+- **Change a post:** open its file in `src/posts/`, click the pencil, edit, commit. Give it today's `date` to move it to the top; a typo fix can keep the old date.
+- **Hide a post:** add `draft: true` under the date. Delete the line to publish.
+- **Whole file from the AI instead:** after the title and tags are agreed, say: "Now output the whole file, my writing copied exactly: every line break and blank line, every run of five spaces between words, every five dots, and all my punctuation and capitalisation unchanged." Read it through afterwards; the build can't tell you if a word was changed.
+- **Font, colours, excerpt:** see "The post header" below.
+
+## The post header
+
+Name the file `YYYY-MM-DD-a-few-words.md`. The words after the date become its address: `jayenn.stream/posts/a-few-words/`.
+
+```markdown
+---
+date: 2026-12-01
+main: [time]
+secondary: [attention, running, an island analogy]
+font: Jost
+colours: slate
+---
+The writing starts here.     A five-space gap before an undecided next thought.
+```
+
+| Field | What it does | Needed? |
+|---|---|---|
+| `date` | When the thought took this form. Decides its place in the feed (newest first). | Yes |
+| `main` | Broad subjects, one to three. Each one gets a place in Subjects. | Yes (at least one) |
+| `secondary` | Finer threads, as many as help searching. Shown faintly at the end of the post; searchable. | Optional |
+| `title` | The heading: what you regard as the post's ultimate points. Write one, or several separated by semicolons (`a; b` shows as "A · B"). Each part gets a capital first letter automatically. Commas in a title stay commas. Without a separator the site can't tell where one title ends, so it stays as one. Without one, the heading falls back to the tag line ("On time, attention, running…"). | Recommended |
+| `font` | Any installed font (see "Adding to the pool" below). Blank = picked for you. | Optional |
+| `colours` | A palette name from `palettes.json`, or your own (see below). Blank = picked for you. | Optional |
+| `excerpt` | The words shown on the feed screen. Blank = the post's first lines. | Optional |
+| `draft: true` | Keeps the post off the site. | Optional |
+
+**Your own colours** instead of a palette name:
+
+```yaml
+colours: { bg: "#20252b", fg: "#f2efe8", muted: "#a8b0b8", accent: "#d9b77e" }
+```
+
+The build warns you if any text would be too faint to read.
+
+**Tags:** keep them lowercase and singular ("habit", not "Habits"). The build warns about near-duplicates like "run" / "running".
+
+## Formatting inside a post
+
+Plain Markdown works: `*italic*`, `**bold**`, `[link text](https://address)`, a blank line for a new paragraph, `> ` at the start of a line for a quotation, `- ` for a list, `## ` for a heading. A single return starts a new line and puts the post in line style. Most posts need none of it. Italics are a slanted version of the post's own font, not a true italic face.
+
+**Invisible characters.** The build checks every post for zero-width marks, no-break spaces and similar. If it finds any, the build log shows a line starting `[jayenn] src/posts/…` with the file, the line number and the character codes. (On GitHub: **Actions** tab → the latest run → **build** → the **Run npm run build** step.) It only warns; it never edits your words. To fix a flagged line, retype it, or paste it as plain text.
+
+## A designed post (scrollytelling or custom)
+
+Make a folder instead of a file: `src/posts/2026-12-09-tide-pool/` with an `index.md` (same header as above) plus any `style.css`, `scene.js`, images. The frame (bar, swipe, footer) wraps it automatically, and its files only load on that post. Ask an AI to design it inside that folder; it should read `AGENTS.md` first.
 
 ## The folders
 
@@ -49,65 +145,12 @@ jayenn.stream/
 │   ├── design.md            the design decisions and why
 │   └── post-template.md     copy this to start a post
 ├── eleventy.config.js       the build: collects posts, makes subjects, checks contrast and invisible characters
-├── POSTING.md               the day-to-day posting steps
+├── README.md                how to write, post and change the site
 ├── AGENTS.md                instructions for any AI working on the site
 └── _site/                   the finished website (made by the build; never edit)
 ```
 
 You'll mostly only ever touch **`src/posts/`**, and occasionally **`src/_data/palettes.json`**.
-
-## Writing a post
-
-Name the file `YYYY-MM-DD-a-few-words.md`. The words after the date become its address: `jayenn.stream/posts/a-few-words/`.
-
-```markdown
----
-date: 2026-12-01
-main: [time]
-secondary: [attention, running, an island analogy]
-font: Jost
-colours: slate
----
-The writing starts here.     A five-space gap before an undecided next thought.
-```
-
-| Field | What it does | Needed? |
-|---|---|---|
-| `date` | When the thought took this form. Decides its place in the feed (newest first). | Yes |
-| `main` | Broad subjects, one to three. Each one gets a place in Subjects. | Yes (at least one) |
-| `secondary` | Finer threads, as many as help searching. Shown faintly at the end of the post; searchable. | Optional |
-| `title` | The heading: what you regard as the post's ultimate points. Write one, or several separated by semicolons (`a; b` shows as "A · B"). Each part gets a capital first letter automatically. Commas in a title stay commas. Without a separator the site can't tell where one title ends, so it stays as one. Without one, the heading falls back to the tag line ("On time, attention, running…"). | Recommended |
-| `font` | Any installed font (see "A font" below). Blank = picked for you. | Optional |
-| `colours` | A palette name from `palettes.json`, or your own (see below). Blank = picked for you. | Optional |
-| `excerpt` | The words shown on the feed screen. Blank = the post's first lines. | Optional |
-| `draft: true` | Keeps the post off the site. | Optional |
-
-**Your own colours** instead of a palette name:
-
-```yaml
-colours: { bg: "#20252b", fg: "#f2efe8", muted: "#a8b0b8", accent: "#d9b77e" }
-```
-
-The build warns you if any text would be too faint to read.
-
-**Two writing styles**, chosen automatically from how the post is typed:
-
-- **Line style:** one clause per line. Each line shows on its own, centred, and a blank line starts a new group. The first screen shows up to 8 opening lines.
-- **Paragraph style:** running text with a blank line between paragraphs. Left-aligned.
-
-A single return inside any paragraph switches the whole post to line style.
-
-**The two conventions** work in both: five spaces between words become a visible gap, and five dots (`.....`) are left exactly as written.
-
-**Tags:** keep them lowercase and singular ("habit", not "Habits"). The build warns about near-duplicates like "run" / "running".
-
-## Formatting inside a post
-
-Plain Markdown works: `*italic*`, `**bold**`, `[link text](https://address)`, a blank line for a new paragraph, `> ` at the start of a line for a quotation, `- ` for a list, `## ` for a heading. A single return starts a new line and puts the post in line style. Most posts need none of it. Italics are a slanted version of the post's own font, not a true italic face.
-
-## A designed post (scrollytelling or custom)
-
-Make a folder instead of a file: `src/posts/2026-12-09-tide-pool/` with an `index.md` (same header as above) plus any `style.css`, `scene.js`, images. The frame (bar, swipe, footer) wraps it automatically, and its files only load on that post. Ask an AI to design it inside that folder; it should read `AGENTS.md` first.
 
 ## Adding to the pool
 
@@ -121,12 +164,6 @@ npm install        # once
 npm run serve      # live preview at http://localhost:8080
 npm run build      # makes the finished site in _site/
 ```
-
-## Posting with an AI
-
-See **POSTING.md** for the whole day-to-day workflow (prompt, file, publish, check, edit). The AI writes only the header; you paste your own words under it, so nothing of the AI's goes into your text.
-
-**Invisible characters.** The build checks every post for zero-width marks, no-break spaces and similar. If it finds any, the build log shows a line starting `[jayenn] src/posts/…` with the file, the line number and the character codes. (On GitHub: **Actions** tab → the latest run → **build** → the **Run npm run build** step.) It only warns; it never edits your words. To fix a flagged line, retype it, or paste it as plain text.
 
 ## Working with an AI chatbot
 
