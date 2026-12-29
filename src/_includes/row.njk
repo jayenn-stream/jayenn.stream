@@ -1,6 +1,6 @@
 {%- set s = post.data | setting(palettes) %}
 {%- set sp = false if post.data.cardQuote else (post.content | splitPost(post.data.excerpt)) %}
-<section class="row" id="{{ post.data.anchor or post.page.fileSlug }}" style="--bg:{{ s.bg }};--fg:{{ s.fg }};--muted:{{ s.muted }};--accent:{{ s.accent }};--font:'{{ s.font }}'">
+<section class="row" id="{{ post.data.anchor or post.page.fileSlug }}" style="--bg:{{ s.bg }};--fg:{{ s.fg }};--muted:{{ s.muted }};--accent:{{ s.accent }};--bar:{{ s.bar }};--bar-fg:{{ s.barFg }};--bar-muted:{{ s.barMuted }};--font:'{{ s.font }}'">
   <article class="card{% if post.data.cardQuote %} quoted{% endif %}" tabindex="0" aria-label="{{ post.data | tagLine }}">
     {%- if post.data.cardQuote %}
     <p class="quote">{{ post.data.cardQuote | safe }}</p>
