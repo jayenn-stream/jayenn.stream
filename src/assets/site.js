@@ -4,8 +4,47 @@
   const bar = document.getElementById("bar");
   const store = { get(k){try{return sessionStorage.getItem(k)}catch{return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch{}} };
 
+  // A line along the top of the bar, with a dew drop that travels as you read a post.
+  const dew = feed && (() => {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.className = "dew"; c.setAttribute("aria-hidden", "true"); document.body.append(c);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let row = null, x = 0, v = 0, wob = 0, wv = 0, prev = 0, running = false;
+    const target = () => {
+      const post = row.querySelector(".post");
+      if (!post || row.scrollLeft <= row.clientWidth / 2) return 0;
+      const max = post.scrollHeight - post.clientHeight;
+      return max > 4 ? Math.min(1, Math.max(0, post.scrollTop / max)) : 1;
+    };
+    const tick = (ms) => {
+      const dt = Math.min(.05, (ms - prev) / 1000 || .016); prev = ms;
+      const to = target();
+      if (calm.matches) { x = to; v = wob = wv = 0; }
+      else {
+        v += ((to - x) * 130 - v * 19) * dt; x += v * dt;
+        wv += (-wob * 380 - wv * 10 + Math.min(1, Math.abs(v)) * 55) * dt; wob += wv * dt;
+      }
+      const W = c.clientWidth, H = c.clientHeight, k = devicePixelRatio || 1;
+      if (c.width !== Math.round(W * k) || c.height !== Math.round(H * k)) { c.width = Math.round(W * k); c.height = Math.round(H * k); }
+      g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+      g.fillStyle = getComputedStyle(row).getPropertyValue("--accent"); g.fillRect(0, H - 2, W, 2);
+      const q = Math.max(-.55, Math.min(.55, wob * 1.7)), h = 7 * (1 - q), w = 16 * (1 + q * .7);
+      const X = 18 + (W - 36) * Math.min(1, Math.max(0, x));
+      g.beginPath(); g.moveTo(X - w, H - 1);
+      g.bezierCurveTo(X - w * .4, H - 2, X - w * .55, H - 2 - h, X, H - 2 - h);
+      g.bezierCurveTo(X + w * .55, H - 2 - h, X + w * .4, H - 2, X + w, H - 1);
+      g.fill();
+      if (Math.abs(to - x) + Math.abs(v) + Math.abs(wob) + Math.abs(wv) > .002) requestAnimationFrame(tick); else running = false;
+    };
+    const kick = () => { if (!running && row) { running = true; prev = 0; requestAnimationFrame(tick); } };
+    const place = () => { c.style.bottom = (bar.offsetWidth >= innerWidth - 1 ? bar.offsetHeight : 0) + "px"; kick(); };
+    feed.addEventListener("scroll", kick, { capture: true, passive: true });
+    addEventListener("resize", place);
+    return (el) => { row = el; place(); };
+  })();
+
   // The bar takes the colours of what's on screen.
-  const railFrom = (el) => { const cs = getComputedStyle(el); for (const k of ["fg", "muted", "bg"]) bar.style.setProperty(`--rail-${k}`, cs.getPropertyValue(`--${k}`)); };
+  const railFrom = (el) => { const cs = getComputedStyle(el); for (const [k, from] of [["fg", "--bar-fg"], ["muted", "--bar-muted"], ["bg", "--bar"]]) bar.style.setProperty(`--rail-${k}`, cs.getPropertyValue(from)); dew?.(el); };
 
   if (feed) {
     // A post's own page holds only that post (so search engines see it alone). For people, bring in the rest of the
