@@ -58,7 +58,7 @@ Open jayenn.stream and force-refresh. The post should be first in the feed. Swip
 - **Change a post:** open its file in `src/posts/`, click the pencil, edit, commit. Give it today's `date` to move it to the top; a typo fix can keep the old date.
 - **Hide a post:** add `draft: true` under the date. Delete the line to publish.
 - **Whole file from the AI instead:** after the title and tags are agreed, say: "Now output the whole file, my writing copied exactly: every line break and blank line, every run of five spaces between words, every five dots, and all my punctuation and capitalisation unchanged." Read it through afterwards; the build can't tell you if a word was changed.
-- **Font, colours, excerpt:** see "The post header" below.
+- **Font, colours, excerpt:** see "The post header" below. To try different colours and font, add `shuffle: 1` (then 2, 3…).
 
 ## The post header
 
@@ -70,7 +70,6 @@ date: 2026-12-01
 main: [time]
 secondary: [attention, running, an island analogy]
 font: Jost
-colours: slate
 ---
 The writing starts here.     A five-space gap before an undecided next thought.
 ```
@@ -82,7 +81,8 @@ The writing starts here.     A five-space gap before an undecided next thought.
 | `secondary` | Finer threads, as many as help searching. Shown faintly at the end of the post; searchable. | Optional |
 | `title` | The heading: what you regard as the post's ultimate points. Write one, or several separated by semicolons (`a; b` shows as "A · B"). Each part gets a capital first letter automatically. Commas in a title stay commas. Without a separator the site can't tell where one title ends, so it stays as one. Without one, the heading falls back to the tag line ("On time, attention, running…"). | Recommended |
 | `font` | Any installed font (see "Adding to the pool" below). Blank = picked for you. | Optional |
-| `colours` | A palette name from `palettes.json`, or your own (see below). Blank = picked for you. | Optional |
+| `colours` | Leave it out to have colours generated (see "Colours" below). Or a palette name from `palettes.json`, or your own. | Optional |
+| `shuffle` | A number. Change it (1, 2, 3…) to draw different colours, and a different font if `font` is blank. | Optional |
 | `excerpt` | The words shown on the feed screen. Blank = the post's first lines. | Optional |
 | `draft: true` | Keeps the post off the site. | Optional |
 
@@ -95,6 +95,24 @@ colours: { bg: "#20252b", fg: "#f2efe8", muted: "#a8b0b8", accent: "#d9b77e" }
 The build warns you if any text would be too faint to read.
 
 **Tags:** keep them lowercase and singular ("habit", not "Habits"). The build warns about near-duplicates like "run" / "running".
+
+## Colours
+
+Leave `colours` out and the post's colours are generated. You don't choose or store anything.
+
+**Where they come from.** Only the words in the file name, after the date: `2026-12-22-nature-of-objects.md` gives `nature-of-objects`. Those words are turned into a number that picks the colours, so the same words always give the same colours. Changing the date or the writing changes nothing. Changing the words would change the colours, but also the post's address, so to get new colours use `shuffle: 1` instead.
+
+**The anchor.** The background is drawn first: any hue (red, yellow, green, blue and everything between) and any nuance (any mix of hue, white and black). Everything else is a relative of it: similar, but clearly different.
+
+- **Text:** either keeps the background's hue, or takes another hue (nearer ones more often) with a similar chromaticness. Its blackness moves until it reads.
+- **Bottom bar:** part of the way from the background to the text.
+- **Reading line and dew:** the text's hue, at their own strength.
+
+**Reading comes first.** Text is at least 4.5:1 against the background (the standard web minimum, WCAG AA). Where a drawn background is too middling for text to read comfortably, it is made a little lighter or darker.
+
+These are an approximation in the style of NCS (the Natural Colour System), not its official colours. The rules are in `lib/colours.js`.
+
+**The reading line.** A line sits on top of the bottom bar, with a small dew drop that rests at the left on the feed and travels along as you read a post. It wobbles briefly as it settles. It moves without the wobble for readers who have asked their device for less motion.
 
 ## Formatting inside a post
 
@@ -139,6 +157,7 @@ jayenn.stream/
 │   └── feed.njk, sitemap.njk, robots.njk, webmanifest.njk   made automatically
 ├── lib/
 │   ├── jayenn.js            shared rules: settings, headings, fonts, the card/continuation split
+│   ├── colours.js           generates each post's colours
 │   ├── fonts.js             self-hosted fonts: copies files, writes assets/fonts.css
 │   └── og.js                makes the link-preview images
 ├── docs/
@@ -150,7 +169,7 @@ jayenn.stream/
 └── _site/                   the finished website (made by the build; never edit)
 ```
 
-You'll mostly only ever touch **`src/posts/`**, and occasionally **`src/_data/palettes.json`**.
+You'll mostly only ever touch **`src/posts/`**.
 
 ## Adding to the pool
 
