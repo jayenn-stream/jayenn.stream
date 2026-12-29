@@ -3,7 +3,7 @@ layout: base.njk
 nav: post
 isPost: true
 ---
-{%- set post = { data: { title: title, main: main, secondary: secondary, anchor: anchor, excerpt: excerpt, cardQuote: cardQuote, font: font, colours: colours, date: page.date, page: page }, page: page, content: content } %}
+{%- set post = { data: { title: title, main: main, secondary: secondary, anchor: anchor, excerpt: excerpt, cardQuote: cardQuote, font: font, colours: colours, shuffle: shuffle, date: page.date, page: page }, page: page, content: content } %}
 {%- set solo = true %}
 <main class="feed" id="feed" data-solo>
 {% include "row.njk" %}
