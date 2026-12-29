@@ -13,8 +13,10 @@ secondary: [a finer thread, another thread, as many as help searching]
 # Optional. Delete the # at the start of a line to use it.
 # font: Jost
 #   fonts: Jost, Inter, Hanken Grotesk, Fraunces, Manrope, Figtree (blank = picked for you)
+# shuffle: 1
+#   colours and font are generated from the file name; change the number to draw different ones
 # colours: slate
-#   palettes: ivory, slate, forest, mist, sand, paper (blank = picked for you)
+#   only to fix them yourself: ivory, slate, forest, mist, sand, paper
 # excerpt: The words shown on the feed screen, instead of the post's first lines.
 # draft: true
 ---
