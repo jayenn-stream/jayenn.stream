@@ -90,13 +90,20 @@ colours: { bg: "#20252b", fg: "#f2efe8", muted: "#a8b0b8", accent: "#d9b77e" }
 
 The build warns you if any text would be too faint to read.
 
-**The two conventions** are handled for you: five spaces between words become a visible gap, and five dots (`.....`) are left exactly as written.
+**Two writing styles**, chosen automatically from how the post is typed:
+
+- **Line style:** one clause per line. Each line shows on its own, centred, and a blank line starts a new group. The first screen shows up to 8 opening lines.
+- **Paragraph style:** running text with a blank line between paragraphs. Left-aligned.
+
+A single return inside any paragraph switches the whole post to line style.
+
+**The two conventions** work in both: five spaces between words become a visible gap, and five dots (`.....`) are left exactly as written.
 
 **Tags:** keep them lowercase and singular ("habit", not "Habits"). The build warns about near-duplicates like "run" / "running".
 
 ## Formatting inside a post
 
-Plain Markdown works: `*italic*`, `**bold**`, `[link text](https://address)`, a blank line for a new paragraph, `> ` at the start of a line for a quotation, `- ` for a list, `## ` for a heading. To break a line inside a paragraph, end the line with two spaces or a backslash. Most posts need none of it. Italics are a slanted version of the post's own font, not a true italic face.
+Plain Markdown works: `*italic*`, `**bold**`, `[link text](https://address)`, a blank line for a new paragraph, `> ` at the start of a line for a quotation, `- ` for a list, `## ` for a heading. A single return starts a new line and puts the post in line style. Most posts need none of it. Italics are a slanted version of the post's own font, not a true italic face.
 
 ## A designed post (scrollytelling or custom)
 
